@@ -68,6 +68,7 @@ export interface StartAvatarRequest {
   voiceChatTransport?: VoiceChatTransport;
   activityIdleTimeout?: number;
   enablePushToTalk?: boolean;
+  videoEncoding?: 'H264' | 'VP8';
 }
 
 export interface StartAvatarResponse {
@@ -335,7 +336,7 @@ class StreamingAvatar {
       },
       language: requestData.language,
       version: 'v2',
-      video_encoding: 'H264',
+      video_encoding: requestData.videoEncoding || 'H264',
       source: 'sdk',
       disable_idle_timeout: requestData.disableIdleTimeout,
       stt_settings: requestData.sttSettings,
